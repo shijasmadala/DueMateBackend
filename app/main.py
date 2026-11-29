@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 
@@ -27,7 +26,7 @@ def database_health(db: DbSession) -> dict[str, str]:
             "status": "connected",
             "database": "duemate",
         }
-    except Exception:
+    except Exception:  # noqa: BLE001
         raise HTTPException(
             status_code=503,
             detail="Database connection failed",
